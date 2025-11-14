@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback System</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+
+        /* Dark Teal Professional Background */
+        background: linear-gradient(135deg, #c9f0ee, #56aba6);
+
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 400px;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #aaa;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #2d7a76;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #24645f;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e0fdfc;
+        border-left: 4px solid #2d7a76;
+        border-radius: 6px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback System</h2>
+
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Feedback Type</label>
+    <select id="type">
+        <option>Appreciation</option>
+        <option>Complaint</option>
+        <option>Suggestion</option>
+    </select>
+
+    <label>Your Feedback</label>
+    <textarea id="feedback" rows="4" placeholder="Enter your feedback"></textarea>
+
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+    <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+function submitFeedback() {
+    let name = document.getElementById("name").value;
+    let type = document.getElementById("type").value;
+    let feedback = document.getElementById("feedback").value;
+
+    if (!name || !feedback) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        <h3>Feedback Submitted ✔</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Category:</strong> ${type}</p>
+        <p><strong>Feedback:</strong> ${feedback}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Management System</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+
+        /* Professional Gradient Background */
+        background: linear-gradient(135deg, #d0e6ff, #8bbdf2);
+
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 500px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #aaa;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #3a86d1;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2f6cad;
+    }
+
+    .project-list {
+        margin-top: 20px;
+    }
+
+    .project-card {
+        background: #eef6ff;
+        padding: 12px;
+        border-left: 4px solid #3a86d1;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+
+    .delete-btn {
+        margin-top: 10px;
+        padding: 6px 12px;
+        background: #cc2f2f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background: #a02121;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Project Management System</h2>
+
+    <!-- Form to add project -->
+    <label>Project Title</label>
+    <input type="text" id="title" placeholder="Enter project title">
+
+    <label>Description</label>
+    <textarea id="desc" rows="3" placeholder="Enter project description"></textarea>
+
+    <label>Deadline</label>
+    <input type="date" id="deadline">
+
+    <button onclick="addProject()">Add Project</button>
+
+    <!-- Display projects -->
+    <div class="project-list" id="projectList"></div>
+</div>
+
+<script>
+function addProject() {
+    let title = document.getElementById("title").value;
+    let desc = document.getElementById("desc").value;
+    let deadline = document.getElementById("deadline").value;
+
+    if (!title || !deadline) {
+        alert("Title and deadline are required!");
+        return;
+    }
+
+    let list = document.getElementById("projectList");
+
+    let card = document.createElement("div");
+    card.className = "project-card";
+
+    card.innerHTML = `
+        <h3>${title}</h3>
+        <p><strong>Description:</strong> ${desc || "No description"}</p>
+        <p><strong>Deadline:</strong> ${deadline}</p>
+        <button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>
+    `;
+
+    list.appendChild(card);
+
+    // clear fields
+    document.getElementById("title").value = "";
+    document.getElementById("desc").value = "";
+    document.getElementById("deadline").value = "";
+}
+</script>
+
+</body>
+</html>
